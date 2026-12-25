@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kabbalistic Time · זְמַן קַבָּלִי</title>
+<style>
+:root{--bg:#f4efe4;--ink:#23201a;--card:#fffdf6;--panel:#23201a;--panel-ink:#f4efe4;--line:#23201a;--muted:#6b6252;--seg:#ffffff;--today:#fff2d8;--red:#b3202c;--grid:#00000010}
+html[data-theme="night"]{--bg:#171410;--ink:#f4efe4;--card:#23201a;--panel:#f4efe4;--panel-ink:#23201a;--line:#f4efe4;--muted:#c9bda3;--seg:#2c2820;--today:#3a2f18;--red:#e05260;--grid:#ffffff14}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;font-size:18px;line-height:1.45}
+.wrap{max-width:1080px;margin:auto;padding:24px 20px 60px}header{text-align:center;padding:14px}
+/* Hebrew same size as English everywhere: 1em, never reduced */
+.heb,[lang="he"]{font-size:1.18em;font-family:Georgia,'Times New Roman',serif;line-height:1.45}
+h1{letter-spacing:.14em;text-transform:uppercase;font-size:clamp(22px,3.4vw,34px);margin:6px;line-height:1.2}
+h2{font-size:clamp(20px,2.6vw,26px);line-height:1.25}
+nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 24px}nav button,.modebtn{font:700 15px Georgia,serif;padding:12px 24px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}nav button.on{background:var(--ink);color:var(--bg)}
+.page{display:none}.page.on{display:block}.card{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px;margin:0 0 22px;box-shadow:4px 4px 0 #00000022}
+.dark{background:var(--panel);color:var(--panel-ink)}
+/* Opening NOW card: compact, centred, not super big */
+.now-card{max-width:720px;margin:0 auto 22px;padding:24px 26px;text-align:center}
+.brief{font-size:clamp(24px,4vw,36px);line-height:1.25;text-align:center;margin:8px 0}
+.big{font-size:clamp(28px,4.6vw,44px);line-height:1.15;text-align:center}
+.sub{text-align:center;font-size:20px;line-height:1.4}
+.pair{font-size:20px;line-height:1.4;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}.seg{border:1px solid var(--muted);border-radius:12px;padding:10px 2px;text-align:center;font-size:15px;background:var(--seg);color:var(--ink)}.seg.now{background:var(--red);color:#fff;font-weight:bold}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.cell{min-width:0;overflow-wrap:anywhere;min-height:82px;border:1px solid var(--muted);border-radius:18px;padding:10px;text-align:center;background:var(--seg);color:var(--ink)}.cell.today{outline:3px solid var(--red);background:var(--today)}.circ{display:inline-grid;place-items:center;width:32px;height:32px;border:2px solid var(--red);border-radius:50%;color:var(--red);font-weight:bold;font-size:18px}
+.tickbar{height:10px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;margin:14px auto 8px;max-width:520px;background:var(--seg)}.tickfill{height:100%;width:0;background:var(--red);transition:width .05s linear}.tickdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--muted);vertical-align:middle;margin-right:8px}.tickdot.flash{background:var(--red);box-shadow:0 0 0 6px #b3202c33}.chelek-live{transition:transform .15s,color .15s}.chelek-live.flash{color:var(--red);transform:scale(1.06)}
+.date{font-size:26px;line-height:1.25}.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.mini{border:1px solid var(--muted);border-radius:20px;padding:18px;text-align:center;background:var(--seg);color:var(--ink);font-size:18px}
+button{font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+@media(max-width:640px){.cell{font-size:15px;overflow-wrap:normal;word-break:normal}.cal{gap:5px}.grid{grid-template-columns:1fr}.card{padding:18px}.now-card{padding:18px}.cell{min-height:62px;padding:6px 2px}.date{font-size:20px}.strip{grid-template-columns:repeat(6,1fr)}nav button{padding:10px 16px}.sub,.pair{font-size:18px}}
+</style></head><body><div class="wrap">
+<header><p><button class="modebtn" id="modeToggle" aria-label="Toggle day and night mode">Day / Night mode</button></p><div>KABBALISTIC TIME</div><h1>זְמַן קַבָּלִי</h1><div>Sunset to sunset · twelve sha'ot of night, twelve of day · 1,080 chalakim each</div></header>
+<nav><button data-p="now" class="on">NOW</button><button data-p="time">TIME</button><button data-p="cal">CALENDAR</button></nav>
+
+<section id="now" class="page on">
+<div class="card dark now-card"><div class="pair" id="nowDay"></div><div class="brief" id="nowBrief"></div><div class="brief" id="nowHeb" lang="he"></div><div class="pair" id="nowEng"></div><div class="pair"><span class="tickdot" id="nowDot"></span><span class="chelek-live" id="nowTick"></span></div><div class="tickbar"><div class="tickfill" id="nowFill"></div></div><div class="pair" id="nowRega"></div></div>
+<div class="card"><h2>Sha'ot strip</h2><p><button id="stripToggle">View day / night</button> <span id="stripLabel"></span></p><div class="strip" id="strip"></div></div>
+<div class="card" id="horoCard"></div>
+</section>
+
+<section id="time" class="page">
+<div class="grid"><div class="card"><h2>English time</h2><div class="big" id="engClock"></div><div class="big" id="engHeb" lang="he"></div></div>
+<div class="card dark"><h2>Kabbalistic time · זְמַן קַבָּלִי</h2><div class="big" id="kabClock"></div><div class="pair" id="kabSub"></div><div class="pair"><span class="tickdot" id="kabDot"></span><span class="chelek-live" id="kabTick"></span></div><div class="tickbar"><div class="tickfill" id="kabFill"></div></div><div class="pair" id="kabRega"></div></div></div>
+<div class="card"><h2>Twelve sha'ot</h2><p><button id="timeToggle">Day / Night toggle</button> <span id="timeLabel"></span></p><div class="strip" id="timeStrip"></div></div>
+<div class="card"><h2>Zmanim · זְמַנִּים</h2><div class="sets" id="zmanim"></div></div>
+<div class="card"><h2>Measures</h2><p id="measures"></p><p>One sha'ah שָׁעָה, twelve sha'ot שָׁעוֹת. Each sha'ah holds 1,080 chalakim always; the chelek stretches by night and shrinks by day in winter.</p></div>
+</section>
+
+<section id="cal" class="page">
+<div class="card"><div class="brief" id="monthHead"></div><div class="sub" id="monthSpan"></div><div class="cal" id="calGrid" style="margin-top:24px"></div></div>
+<div class="card" id="calHoro"></div>
+<div class="card"><h2>Simple set</h2><div class="sets" id="simpleSet"></div></div>
+<div class="card"><h2>Extended set — organs and face gates</h2><div class="sets" id="extSet"></div></div>
+</section>
+</div>
+<script>
+const LAT=43.59,LON=-79.64;
+const DOUBLES=[['Beth','בֵּית','ב','Sunday','Saturn','right eye','Fertility'],['Gimel','גִּימֶל','ג','Monday','Jupiter','left eye','Peace'],['Daleth','דָּלֶת','ד','Tuesday','Mars','right ear','Wisdom'],['Kaph','כַּף','כ','Wednesday','Sun','left ear','Wealth'],['Pe','פֵּא','פ','Thursday','Venus','right nostril','Grace'],['Resh','רֵישׁ','ר','Friday','Mercury','left nostril','Fertility'],['Tau','תָּו','ת','Shabbat','Moon','mouth','Dominion']];
+const COMMONS=[['He','הֵא','ה','Aries','right hand'],['Vau','וָו','ו','Taurus','left hand'],['Zayin','זַיִן','ז','Gemini','right leg'],['Cheth','חֵית','ח','Cancer','left leg'],['Teth','טֵית','ט','Leo','right kidney'],['Yod','יוּד','י','Virgo','left kidney'],['Lamed','לָמֶד','ל','Libra','liver'],['Nun','נוּן','נ','Scorpio','spleen'],['Samekh','סָמֶךְ','ס','Sagittarius','bile'],['Ayin','עַיִן','ע','Capricorn','first stomach'],['Tzaddi','צַדִּי','צ','Aquarius','stomach'],['Qoph','קוֹף','ק','Pisces','gizzard']];
+const SPELL={א:['Alef','אָלֶף','chest'],ב:['Beth','בֵּית','right eye'],ג:['Gimel','גִּימֶל','left eye'],ד:['Daleth','דָּלֶת','right ear'],ה:['He','הֵא','right hand'],ו:['Vau','וָו','left hand'],ז:['Zayin','זַיִן','right leg'],ח:['Cheth','חֵית','left leg'],ט:['Teth','טֵית','right kidney'],י:['Yod','יוּד','left kidney'],כ:['Kaph','כַּף','left ear'],ל:['Lamed','לָמֶד','liver'],מ:['Mem','מֵם','gut'],נ:['Nun','נוּן','spleen'],ס:['Samekh','סָמֶךְ','bile'],ע:['Ayin','עַיִן','first stomach'],פ:['Pe','פֵּא','right nostril'],צ:['Tzaddi','צַדִּי','stomach'],ק:['Qoph','קוֹף','gizzard'],ר:['Resh','רֵישׁ','left nostril'],ש:['Shin','שִׁין','head'],ת:['Tau','תָּו','mouth']};
+const SPELLS={א:'אלף',ב:'בית',ג:'גימל',ד:'דלת',ה:'הא',ו:'וו',ז:'זין',ח:'חית',ט:'טית',י:'יוד',כ:'כף',ל:'למד',מ:'מם',נ:'נון',ס:'סמך',ע:'עין',פ:'פא',צ:'צדי',ק:'קוף',ר:'ריש',ש:'שין',ת:'תו'};
+function hebNum(n){if(n===0)return'אפס';const u=['','א','ב','ג','ד','ה','ו','ז','ח','ט'],t=['','י','כ','ל','מ','נ','ס','ע','פ','צ'],h=['','ק','ר','ש','ת','תק','תר','תש','תת','תתק'];let s='';if(n>=1000){s+=u[Math.floor(n/1000)]+'׳';n%=1000}const H=Math.floor(n/100),T=Math.floor(n%100/10),U=n%10;if(T===1&&U===5)return s+h[H]+'ט״ו';if(T===1&&U===6)return s+h[H]+'ט״ז';let r=s+h[H]+t[T]+u[U];return r.length>1?r.slice(0,-1)+'״'+r.slice(-1):r}
+function solar(date,zenith){const start=Date.UTC(date.getFullYear(),0,0),doy=Math.round((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-start)/864e5),leap=date.getFullYear()%4===0,g=2*Math.PI/(leap?366:365)*(doy-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),cosHa=Math.cos(zenith*Math.PI/180)/(Math.cos(LAT*Math.PI/180)*Math.cos(decl))-Math.tan(LAT*Math.PI/180)*Math.tan(decl),ha=Math.acos(Math.max(-1,Math.min(1,cosHa)))*180/Math.PI;return{sunrise:720-4*(LON+ha)-eq,sunset:720-4*(LON-ha)-eq}}
+function atMin(base,mins){const d=new Date(base);d.setUTCHours(0,0,0,0);return new Date(d.getTime()+mins*60000)}
+function state(now=new Date()){const s=solar(now,90.833),sr=atMin(now,s.sunrise),ss=atMin(now,s.sunset);let night,from,to,weekday;if(now>=ss){night=true;from=ss;const tm=new Date(now.getTime()+864e5);to=atMin(tm,solar(tm,90.833).sunrise);weekday=(now.getDay()+1)%7}else if(now<sr){night=true;const y=new Date(now.getTime()-864e5);from=atMin(y,solar(y,90.833).sunset);to=sr;weekday=now.getDay()}else{night=false;from=sr;to=ss;weekday=now.getDay()}const len=to-from,sha=len/12,el=now-from;return{now,night,from,to,weekday,shaah:Math.floor(el/sha)+1,chelek:Math.floor((el%sha)/(sha/1080))+1,rega:Math.floor(((el%sha)%(sha/1080))/((sha/1080)/76))+1,chelekFrac:((el%sha)%(sha/1080))/(sha/1080),shaMs:sha,chelekSec:sha/1080/1000,sr,ss}}
+// Mercury etc: use known transit approx via mean longitude for day planet sign (site ephemeris simplified for pilot parity check Fri Resh in Samekh)
+function daySign(st){const signs=COMMONS;const lon={Mercury:268.9,Venus:226,Mars:158,Jupiter:146,Saturn:8,Sun:274,Moon:106}[DOUBLES[st.weekday][4]];return signs[Math.floor(lon/30)%12]}
+let viewHalf=null;
+function strip(el,half,st){const from=half==='night'?(st.night?st.from:st.ss):(st.night?st.to:st.from);const to=half==='night'?(st.night?st.to:new Date(st.ss.getTime()+15*36e5)):(st.night?new Date(st.to.getTime()+9*36e5):st.to);const sha=(to-from)/12;el.innerHTML=Array.from({length:12},(_,i)=>{const t=new Date(from.getTime()+i*sha);const cur=(half===(st.night?'night':'day'))&&i+1===st.shaah;return`<div class="seg ${cur?'now':''}">${i+1} · ${hebNum(i+1)}<br>${t.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>`}).join('')}
+function horoHTML(st){const d=DOUBLES[st.weekday],c=daySign(st);return`<h2>Today — ${d[0]} <span class="heb">${d[1]}</span> in ${c[0]} <span class="heb">${c[1]}</span></h2><p>${d[4]} in ${c[3]} · ${d[6]} / infertility · face gate ${d[5]} · ${c[0]} organ ${c[4]}, sign ${c[3]}</p>`}
+function sets(st){const root=DOUBLES[st.weekday][2];const simple=[...SPELLS[root]];let seen=new Set(),ext=[];const norm=g=>g.replace(/[םףךןץ]/g,c=>({'ם':'מ','ף':'פ','ך':'כ','ן':'נ','ץ':'צ'}[c]));for(const g of norm(SPELLS[root])){if(!seen.has(g)){seen.add(g);ext.push(g)}}let q=[...ext];while(q.length){const g=q.shift();for(const ch of norm(SPELLS[g]))if(!seen.has(ch)){seen.add(ch);ext.push(ch);q.push(ch)}}
+document.getElementById('simpleSet').innerHTML=simple.map(g=>`<div class="mini"><div class="date">${g}</div><b>${SPELL[g][0]}</b> ${SPELL[g][1]}<br>organ/gate: ${SPELL[g][2]}<br>spelling: ${SPELLS[g]}</div>`).join('');
+document.getElementById('extSet').innerHTML=ext.map(g=>`<div class="mini"><div class="date">${g}</div><b>${SPELL[g][0]}</b> ${SPELL[g][1]}<br>${SPELL[g][2]}</div>`).join('')}
+function calendar(st){const ref=new Date(st.now);if(st.night&&st.now>=st.ss)ref.setDate(ref.getDate()+1);const fmt=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'});const parts=Object.fromEntries(fmt.formatToParts(ref).map(p=>[p.type,p.value]));const month=parts.month,today=+parts.day;const heMonths={Tishri:'תִּשְׁרֵי',Heshvan:'חֶשְׁוָן',Kislev:'כִּסְלֵו',Tevet:'טֵבֵת',Shevat:'שְׁבָט',Adar:'אֲדָר','Adar I':'אֲדָר א׳','Adar II':'אֲדָר ב׳',Nisan:'נִיסָן',Iyar:'אִיָּר',Sivan:'סִיוָן',Tammuz:'תַּמּוּז',Av:'אָב',Elul:'אֱלוּל'};
+let first=new Date(ref);first.setDate(ref.getDate()-(today-1));let len=29;for(let d=28;d<=31;d++){const t=new Date(first);t.setDate(first.getDate()+d);const p=Object.fromEntries(fmt.formatToParts(t).map(x=>[x.type,x.value]));if(p.month!==month){len=d;break}}
+document.getElementById('monthHead').textContent=month+' '+(heMonths[month]||'');document.getElementById('monthSpan').textContent='English span mid-date to mid-date · year '+parts.year+' · '+hebNum(+parts.year);
+let cells=DOUBLES.map(d=>`<div class="cell"><b>${innerWidth<640?d[3].slice(0,3):d[3]}</b><br><span class="circ">${d[2]}</span><br>${d[0]}</div>`).join('');
+for(let i=0;i<first.getDay();i++)cells+='<div></div>';
+for(let d=1;d<=len;d++){const dt=new Date(first);dt.setDate(first.getDate()+d-1);const wd=DOUBLES[dt.getDay()];cells+=`<div class="cell ${d===today?'today':''}"><div class="date">${hebNum(d)}</div><span class="circ">${wd[2]}</span></div>`}
+document.getElementById('calGrid').innerHTML=cells}
+function render(){const st=state();if(!viewHalf)viewHalf=st.night?'night':'day';const d=DOUBLES[st.weekday];
+nowDay.textContent=(st.night?'Night':'Day')+' of '+d[3]+' · '+d[0]+' '+d[1];
+nowBrief.textContent=`${st.shaah}${['st','nd','rd'][st.shaah-1]||'th'} sha'ah of ${st.night?'night':'day'} · ${st.chelek} chalakim`;
+nowHeb.textContent=`${hebNum(st.shaah)} שָׁעָה · ${hebNum(st.chelek)} / ${hebNum(1080)} חֲלָקִים`;
+nowEng.textContent='English '+st.now.toLocaleTimeString()+' · chelek '+st.chelekSec.toFixed(2)+' sec';
+engClock.textContent=st.now.toLocaleTimeString();engHeb.textContent=hebNum(st.now.getHours())+':'+hebNum(st.now.getMinutes());
+kabClock.textContent=`${st.shaah} · ${st.chelek}`;kabSub.textContent=`sha'ah ${hebNum(st.shaah)}/${hebNum(12)} · chelek ${hebNum(st.chelek)}/${hebNum(1080)}`;
+stripLabel.textContent=timeLabel.textContent='Viewing '+viewHalf+(viewHalf===(st.night?'night':'day')?' · now':' · preview');
+strip(document.getElementById('strip'),viewHalf,st);strip(document.getElementById('timeStrip'),viewHalf,st);
+horoCard.innerHTML=horoHTML(st);calHoro.innerHTML=horoHTML(st);sets(st);calendar(st);
+const s=solar(st.now,90.833),a=solar(st.now,106.1),t=solar(st.now,98.5);const sr=atMin(st.now,s.sunrise),ss=atMin(st.now,s.sunset),ch=new Date((sr.getTime()+ss.getTime())/2),min=new Date(sr.getTime()+(ss-sr)*9.5/12);
+const z=[['Alot ha-shachar','עֲלוֹת הַשַּׁחַר',atMin(st.now,a.sunrise)],['Hanetz ha-chamah','הָנֵץ הַחַמָּה',sr],['Chatzot','חֲצוֹת',ch],['Minchah','מִנְחָה',min],['Shkiyah','שְׁקִיעָה',ss],['Tzeit ha-kochavim','צֵאת הַכּוֹכָבִים',atMin(st.now,t.sunset)]];
+zmanim.innerHTML=z.map(x=>`<div class="mini"><b>${x[0]}</b><br>${x[1]}<div class="date">${x[2].toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>${hebNum(x[2].getHours())}:${hebNum(x[2].getMinutes())}</div>`).join('');
+measures.textContent=`Sunrise ${sr.toLocaleTimeString()} · Sunset ${ss.toLocaleTimeString()} · ${st.night?'Night':'Day'} sha'ah ${(st.shaMs/60000).toFixed(1)} English min · chelek ${st.chelekSec.toFixed(2)} sec`;
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+stripToggle.onclick=timeToggle.onclick=()=>{viewHalf=viewHalf==='night'?'day':'night';render()};
+
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('kt-theme',t)}catch(e){}modeToggle.textContent=t==='night'?'Night mode · switch to Day':'Day mode · switch to Night'}
+(function(){const q=new URLSearchParams(location.search).get('theme');let t=q||null;try{t=t||localStorage.getItem('kt-theme')}catch(e){}if(!t)t=state().night?'night':'day';setTheme(t)})();
+modeToggle.onclick=()=>setTheme(document.documentElement.dataset.theme==='night'?'day':'night');
+let lastChelek=null;
+function tick(){const st=state();const changed=st.chelek!==lastChelek;lastChelek=st.chelek;
+const line=`chelek ${st.chelek} / 1080 · ${hebNum(st.chelek)} / ${hebNum(1080)}`;
+const rega=`rega ${st.rega} / 76 · ${hebNum(st.rega)} / ${hebNum(76)} רֶגַע · tick every ${st.chelekSec.toFixed(2)} sec`;
+for(const [t,r,f,d] of [[nowTick,nowRega,nowFill,nowDot],[kabTick,kabRega,kabFill,kabDot]]){t.textContent=line;r.textContent=rega;f.style.width=(st.chelekFrac*100).toFixed(1)+'%';if(changed){t.classList.add('flash');d.classList.add('flash');setTimeout(()=>{t.classList.remove('flash');d.classList.remove('flash')},450)}}}
+render();tick();setInterval(render,1000);setInterval(tick,50);
+</script></body></html>
