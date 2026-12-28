@@ -174,8 +174,8 @@ tr:last-child td{border-bottom:0}
 .cell .ctoday{display:block;margin-top:8px;font-size:13px;font-weight:700;
   letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .cal-note{margin-top:22px;font-size:17px}
-/* ===== Calendar view toggle: Study / Hebrew, segmented, no pills ===== */
-.cal-toggle{display:flex;width:420px;max-width:100%;height:48px;margin:22px auto 6px;
+/* ===== Calendar view toggle: Gregorian / Hebrew / Iranian, segmented, no pills ===== */
+.cal-toggle{display:flex;width:630px;max-width:100%;height:48px;margin:22px auto 6px;
   border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card-2)}
 .cal-toggle button{flex:1 1 0;border:0;border-radius:0;background:transparent;color:var(--ink);
   font-size:16px;font-weight:700;padding:0 8px;white-space:nowrap}
@@ -183,6 +183,12 @@ tr:last-child td{border-bottom:0}
 .cal-toggle button.on{background:var(--red);color:var(--red-ink)}
 .cal-toggle button:hover{color:var(--red)}
 .cal-toggle button.on:hover{color:var(--red-ink)}
+.cell .marks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.cell .marks .circ{margin-top:10px}
+.moonsq{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;margin-top:10px;
+  border:2px solid var(--ink);border-radius:0;background:var(--ink);color:var(--bg);
+  font-weight:700;font-size:19px;line-height:1}
+.moonsq.ingress{width:auto;min-width:30px;padding:0 4px;font-size:16px;display:inline-flex;gap:2px;align-items:center}
 .reckoning{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px;text-align:left}
 .reckoning[hidden]{display:none}
 .reck{border:1px solid var(--soft);border-radius:12px;padding:16px 18px;background:var(--card-2);min-width:0}
@@ -228,7 +234,12 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
   td.num,th.num{white-space:normal}
   .steps li{padding-left:48px}
   .cal-toggle{width:100%;height:52px}
-  .cal-toggle button{font-size:15px;padding:0 4px}
+  .cal-toggle button{font-size:14px;padding:0 2px}
+  .cal-toggle .seg-native{display:none}
+  .cell .marks{flex-direction:column;gap:4px}
+  .cell .marks .circ{margin-top:8px}
+  .moonsq{width:24px;height:24px;margin-top:8px;font-size:16px}
+  .moonsq.ingress{min-width:24px;font-size:13px;padding:0 3px}
   .reckoning{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .reck{padding:14px}
 }
@@ -501,10 +512,11 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
 <!-- ================= CALENDAR ================= -->
 <section id="cal" class="page">
   <div class="card accent">
-    <p class="eyebrow" style="text-align:center">Hebrew calendar · <span class="heb" lang="he">לוּחַ הַשָּׁנָה</span></p>
-    <div class="cal-toggle" role="group" aria-label="Calendar view: Study or Hebrew">
-      <button id="calStudy" class="on" aria-pressed="true">Study</button>
-      <button id="calHebrew" aria-pressed="false">Hebrew · <span class="heb" lang="he">לוּחַ הָעִבְרִי</span></button>
+    <p class="eyebrow" style="text-align:center">Calendars · <span class="heb" lang="he">לוּחַ הַשָּׁנָה</span> · <span lang="fa">شمسی</span></p>
+    <div class="cal-toggle" role="group" aria-label="Calendar view: Gregorian, Hebrew or Iranian">
+      <button id="calGregorian" class="on" aria-pressed="true">Gregorian</button>
+      <button id="calHebrew" aria-pressed="false">Hebrew<span class="seg-native"> · <span class="heb" lang="he">לוּחַ הָעִבְרִי</span></span></button>
+      <button id="calIranian" aria-pressed="false">Iranian<span class="seg-native"> · <span class="heb" lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span></span></button>
     </div>
     <div class="month-head">
       <div class="month-name" id="monthHead"></div>
@@ -523,13 +535,29 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
       English month to the middle of the next — and the year in both numerals. The weekday
       names run across the top, Sunday to Shabbat, each with its double letter circled in red:
       Beth for Sunday through Tau for Shabbat.</p>
-      <p><b>Letter-numbers, English alongside.</b> In Study view each square cell carries its
+      <p><b>Letter-numbers, English alongside.</b> In Gregorian view each square cell carries its
       day of the month as a Hebrew letter-number only — <span lang="he">א׳</span>
       for the first, <span lang="he">י״ד</span> for the fourteenth. In Hebrew view the English
       numeral stands alongside the Hebrew at the same size in the cell itself, with the English
       date beneath it, so the two reckonings can be studied side by side. Beneath both, circled,
       is the double letter of its weekday. Fifteen is written <span lang="he">ט״ו</span> and
-      sixteen <span lang="he">ט״ז</span>, never with the letters of the Name.</p>
+      sixteen <span lang="he">ט״ז</span>, never with the letters of the Name. In Iranian view —
+      <span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span>, the sun calendar — each cell
+      carries the Persian numeral and the English numeral at the same size, with the Gregorian
+      date beneath.</p>
+      <p id="moonProse" hidden><b>The moon square.</b> In Hebrew view each cell also carries a
+      small dark square holding the moon letter: the simple whose sign the moon is passing
+      through that Hebrew day, reckoned at the sunset that begins it. The weekday double is
+      circled round in red; the moon simple stands square — the shape itself teaches. On a day
+      the moon crosses into the next sign, both letters stand in the square. Read across the
+      month and the squares spell the moon's road through the twelve simples, about two and a
+      third days in each.</p>
+      <p id="iranianProse" hidden><b>How the Iranian year is reckoned.</b>
+      <span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span> is a pure sun calendar. The year
+      begins at Nowruz <span lang="fa">نوروز</span>, 1 Farvardin, at the March equinox by the
+      Tehran noon rule. The first six months carry 31 days, the next five 30, and Esfand 29, or
+      30 in a leap year. The civil day turns at midnight, not sunset, and the weekday order is
+      the same seven doubles. English stands alongside the Persian in every card above.</p>
       <p id="reckoningProse" hidden><b>How the month is reckoned.</b> The month is counted by
       the moon: each month begins near the <i>molad</i> מוֹלָד, the calculated birth of the new
       moon, one mean lunar month of 29 days, 12 hours and 793 chalakim after the last. The year
@@ -708,7 +736,7 @@ function renderSets(st){
    chalakim from molad tohu (BeHaRaD: Monday, 5 hours, 204 chalakim).
    Hours count from the start of the Hebrew day (18:00 the civil evening
    before), as the molad is traditionally announced. */
-let calView='study';
+let calView='gregorian';
 function hebrewLeap(y){return ((7*y+1)%19)<7}
 function moladOf(year,month){
   const order=hebrewLeap(year)
@@ -728,7 +756,101 @@ function moladOf(year,month){
   const civil=civilDay+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
   return{weekday,hebWeekday,hour,parts,civil,leap:hebrewLeap(year)};
 }
+/* Moon longitude, low-precision series (Meeus, largest terms only),
+   ported whole from Meditations transits. Good to roughly a third of
+   a degree — plenty for a sign, except within about a degree of a cusp. */
+const norm360=x=>((x%360)+360)%360;
+function moonLongitude(date){
+  const jd=date.getTime()/86400000+2440587.5,t=(jd-2451545.0)/36525;
+  const lp=norm360(218.316+481267.8813*t),D=norm360(297.850+445267.1115*t),
+    M=norm360(357.529+35999.0503*t),Mp=norm360(134.963+477198.8676*t),
+    F=norm360(93.272+483202.0175*t),r=Math.PI/180;
+  const lon=lp+6.289*Math.sin(Mp*r)-1.274*Math.sin((Mp-2*D)*r)
+    +0.658*Math.sin(2*D*r)-0.214*Math.sin(2*Mp*r)-0.110*Math.sin(D*r)
+    -0.114*Math.sin(2*F*r);
+  return{longitude:norm360(lon),signIndex:Math.floor(norm360(lon)/30)};
+}
+/* Moon simple for a Hebrew day: snapshot at the sunset beginning it;
+   if the moon crosses into the next sign before the next sunset, both
+   letters stand in the square. */
+function moonSquare(begin,end){
+  const a=moonLongitude(begin).signIndex,b=moonLongitude(new Date(end.getTime()-60000)).signIndex;
+  const first=COMMONS[a],second=COMMONS[b];
+  if(a===b)return{html:'<span class="moonsq" dir="ltr" lang="he" title="Moon in '+first[3]+' — '+first[0]+'">'+first[2]+'</span>',
+    label:first[0]+' '+first[3]};
+  return{html:'<span class="moonsq ingress" dir="ltr" lang="he" title="Moon crosses '+first[3]+' to '+second[3]+' — '+first[0]+' to '+second[0]+'"><bdi>'+first[2]+'</bdi><span aria-hidden="true">→</span><bdi>'+second[2]+'</bdi></span>',
+    label:first[0]+'→'+second[0]};
+}
+const faNum=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function renderIranian(st){
+  const cp=tzParts(st.now);
+  const ref=new Date(cp.year,cp.month-1,cp.day,12);
+  const fmt=new Intl.DateTimeFormat('en-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
+  const fmtFa=new Intl.DateTimeFormat('fa-u-ca-persian',{day:'numeric',month:'long',year:'numeric'});
+  const parts=Object.fromEntries(fmt.formatToParts(ref).map(p=>[p.type,p.value]));
+  const faParts=Object.fromEntries(fmtFa.formatToParts(ref).map(p=>[p.type,p.value]));
+  const month=parts.month,today=+parts.day,year=+parts.year;
+  const monthNum=+Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-persian',{month:'numeric'}).formatToParts(ref).map(p=>[p.type,p.value])).month;
+  const first=new Date(ref);first.setDate(ref.getDate()-(today-1));
+  let len=30;
+  for(let d=28;d<=32;d++){const t=new Date(first);t.setDate(first.getDate()+d);
+    const p=Object.fromEntries(fmt.formatToParts(t).map(x=>[x.type,x.value]));
+    if(p.month!==month){len=d;break}}
+  const last=new Date(first);last.setDate(first.getDate()+len-1);
+  const gfmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  /* Nowruz of this Iranian year: walk back to 1 Farvardin */
+  let nowruz=new Date(ref);
+  for(let i=0;i<400;i++){const p=Object.fromEntries(fmt.formatToParts(nowruz).map(x=>[x.type,x.value]));
+    if(p.month==='Farvardin'&&+p.day===1)break;nowruz.setDate(nowruz.getDate()-1)}
+  /* Year kind: Esfand length decides — find next Nowruz */
+  let nextNowruz=new Date(nowruz);
+  for(let i=0;i<400;i++){nextNowruz.setDate(nextNowruz.getDate()+1);
+    const p=Object.fromEntries(fmt.formatToParts(nextNowruz).map(x=>[x.type,x.value]));
+    if(p.month==='Farvardin'&&+p.day===1&&+p.year===year+1)break}
+  const yearDays=Math.round((nextNowruz-nowruz)/864e5);
+  const leap=yearDays===366;
+  const simple=COMMONS[monthNum-1];
+  $('monthHead').innerHTML='<span lang="fa">'+faParts.month+'</span> '+month+
+    ' <span class="heb" lang="he" title="'+simple[0]+' — '+simple[3]+'">'+simple[2]+'</span>'+
+    ' · <span lang="fa">'+faNum(year)+'</span> '+year;
+  $('monthSpan').hidden=false;
+  $('monthSpan').innerHTML=gfmt(first)+' – '+gfmt(last)+
+    '<br><span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span> · sun calendar · '+len+' days · <span lang="fa">'+faNum(len)+'</span>';
+  $('reckoning').hidden=false;
+  $('reckoning').innerHTML=
+    '<div class="reck"><div class="rlabel">Nowruz · <span lang="fa">نوروز</span></div>'+
+    '<div class="rval">1 Farvardin · <span lang="fa">۱ فروردین</span></div>'+
+    '<div class="rdetail">'+gfmt(nowruz)+', March equinox</div></div>'+
+    '<div class="reck"><div class="rlabel">Month length · <span lang="fa">طول ماه</span></div>'+
+    '<div class="rval">'+len+' days · <span lang="fa">'+faNum(len)+' روز</span></div>'+
+    '<div class="rdetail">'+month+' <span lang="fa">'+faParts.month+'</span>, month '+monthNum+' of 12</div></div>'+
+    '<div class="reck"><div class="rlabel">Year kind · <span lang="fa">سال</span></div>'+
+    '<div class="rval">'+(leap?'Leap year':'Common year')+' · <span lang="fa">'+faNum(yearDays)+' روز</span></div>'+
+    '<div class="rdetail">Year '+year+' · <span lang="fa">'+faNum(year)+'</span>, Esfand '+(leap?30:29)+' this year</div></div>'+
+    '<div class="reck"><div class="rlabel">Today · <span lang="fa">امروز</span></div>'+
+    '<div class="rval">'+today+' '+month+' · <span lang="fa">'+faNum(today)+' '+faParts.month+'</span></div>'+
+    '<div class="rdetail">'+gfmt(ref)+' — civil day, from midnight</div></div>';
+  $('reckoningProse').hidden=true;
+  $('moonProse').hidden=true;
+  $('iranianProse').hidden=false;
+  $('calHead').innerHTML=DOUBLES.map(d=>
+    `<div class="wdcell"><div class="wdname">${d[3]}</div><div class="wdshort">${d[3]==='Shabbat'?'Shabbat':d[3].slice(0,3)}</div><span class="circ" lang="he">${d[2]}</span></div>`).join('');
+  let cells='';
+  for(let i=0;i<first.getDay();i++)cells+='<div class="cell blank" aria-hidden="true"></div>';
+  for(let d=1;d<=len;d++){
+    const dt=new Date(first);dt.setDate(first.getDate()+d-1);
+    const wd=DOUBLES[dt.getDay()];
+    const engDate=dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    cells+=`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="fa">${faNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="circ" lang="he">${wd[2]}</span>${d===today?'<span class="ctoday">Today</span>':''}</div>`;
+  }
+  $('calGrid').innerHTML=cells;
+  $('calTodayNote').innerHTML='<b>Today, '+today+' '+month+' <span lang="fa">'+faNum(today)+' '+faParts.month+
+    '</span>, is '+gfmt(ref)+'.</b> The <span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span> '+
+    'day turns at midnight; the weekday double circled in the cell is the same seven doubles, '+
+    'Sunday to Shabbat.';
+}
 function renderCalendar(st){
+  if(calView==='iranian')return renderIranian(st);
   const cp=tzParts(st.now);
   const ref=new Date(cp.year,cp.month-1,cp.day);
   if(st.night&&st.now>=st.ss)ref.setDate(ref.getDate()+1);
@@ -771,6 +893,8 @@ function renderCalendar(st){
       '<div class="rdetail">Today '+month+' '+today+' · <span lang="he">'+hebNum(today)+'</span> '+
       '<span lang="he">'+heMonth+'</span> — the date turned at sunset</div></div>';
     $('reckoningProse').hidden=false;
+    $('moonProse').hidden=false;
+    $('iranianProse').hidden=true;
   }else{
     $('monthHead').innerHTML=month+' <span class="heb" lang="he">'+heMonth+'</span>';
     $('monthSpan').hidden=false;
@@ -778,6 +902,8 @@ function renderCalendar(st){
       '</span> · '+len+' days · <span lang="he">'+hebNum(len)+'</span> יָמִים';
     $('reckoning').hidden=true;
     $('reckoningProse').hidden=true;
+    $('moonProse').hidden=true;
+    $('iranianProse').hidden=true;
   }
   $('calHead').innerHTML=DOUBLES.map(d=>
     `<div class="wdcell"><div class="wdname">${d[3]}</div><div class="wdshort">${d[3]==='Shabbat'?'Shabbat':d[3].slice(0,3)}</div><span class="circ" lang="he">${d[2]}</span></div>`).join('');
@@ -787,8 +913,9 @@ function renderCalendar(st){
     const dt=new Date(first);dt.setDate(first.getDate()+d-1);
     const wd=DOUBLES[dt.getDay()];
     const engDate=dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+    const moon=calView==='hebrew'?moonSquare(sunsetOf(new Date(dt.getTime()-864e5)),sunsetOf(dt)):null;
     cells+=calView==='hebrew'
-      ?`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="he">${hebNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="circ" lang="he">${wd[2]}</span>${d===today?'<span class="ctoday">Today</span>':''}</div>`
+      ?`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="he">${hebNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="marks"><span class="circ" lang="he">${wd[2]}</span>${moon.html}</span>${d===today?'<span class="ctoday">Today · Moon '+moon.label+'</span>':''}</div>`
       :`<div class="cell${d===today?' today':''}"><div class="cdate" lang="he">${hebNum(d)}</div><span class="circ" lang="he">${wd[2]}</span>${d===today?'<span class="ctoday">Today</span>':''}</div>`;
   }
   $('calGrid').innerHTML=cells;
@@ -949,20 +1076,23 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 });
 function setCalView(v){
   calView=v;
-  for(const[id,val]of[['calStudy','study'],['calHebrew','hebrew']]){
+  for(const[id,val]of[['calGregorian','gregorian'],['calHebrew','hebrew'],['calIranian','iranian']]){
     $(id).classList.toggle('on',v===val);
     $(id).setAttribute('aria-pressed',v===val);
   }
   render();
 }
-$('calStudy').onclick=()=>setCalView('study');
+$('calGregorian').onclick=()=>setCalView('gregorian');
 $('calHebrew').onclick=()=>setCalView('hebrew');
+$('calIranian').onclick=()=>setCalView('iranian');
 document.querySelector('.cal-toggle').addEventListener('keydown',e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
   e.preventDefault();
-  const next=calView==='study'?'hebrew':'study';
+  const order=['gregorian','hebrew','iranian'];
+  const ids={gregorian:'calGregorian',hebrew:'calHebrew',iranian:'calIranian'};
+  const next=order[(order.indexOf(calView)+(e.key==='ArrowRight'?1:order.length-1))%order.length];
   setCalView(next);
-  $(next==='study'?'calStudy':'calHebrew').focus();
+  $(ids[next]).focus();
 });
 function setView(half){viewHalf=half;render()}
 $('stripDay').onclick=$('timeDay').onclick=()=>setView('day');
