@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Kabbalistic Time · זְמַן קַבָּלִי</title>
 <style>
 /* Title face: Redaction 10, the Kabbalistic Meditations wordmark face
@@ -269,19 +270,72 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
   .cal-selectors label{gap:6px;padding:5px 8px}
   .cal-selectors select{font-size:15px;height:42px}
 }
+
+/* ===== Apple Quiet + slim header (General, Dec 28) ===== */
+:root{--bg:#f5f5f7;--card:#ffffff;--card-2:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--soft:#d2d2d7;--red:#b4232a;--today:#fff4e5;--grid:transparent;--shadow:rgba(0,0,0,.08)}
+html[data-theme="night"]{--bg:#000000;--card:#1c1c1e;--card-2:#2c2c2e;--ink:#f5f5f7;--muted:#aeaeb2;--line:#38383a;--soft:#38383a;--red:#ff6961;--today:#3a2c14;--grid:transparent;--shadow:rgba(0,0,0,.5)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background-image:none;letter-spacing:-.01em}
+.heb,[lang="he"]{font-family:Inter,-apple-system,"Noto Sans Hebrew","Helvetica Neue",Arial,sans-serif}
+.wrap{width:min(80vw,1240px);padding-top:0}
+button{font-family:inherit;font-weight:600;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:10px 18px;transition:background .2s cubic-bezier(.25,.8,.35,1),color .2s,border-color .2s,transform .2s}
+button:active{transform:scale(.98)}
+.card{border:1px solid var(--soft);border-radius:20px;padding:32px;margin-bottom:24px;box-shadow:0 4px 24px var(--shadow)}
+.card.accent{border-top:1px solid var(--soft);box-shadow:inset 0 4px 0 var(--red),0 4px 24px var(--shadow)}
+.rcell,.mini,.fact,.reck,.seg{border-radius:16px;border-color:var(--soft)}
+.cal-toggle,.cal-nav,.cal-selectors label{border-radius:14px;border-color:var(--soft)}
+/* slim sticky bar, main-site ideology */
+header.sitebar{position:sticky;top:0;z-index:50;text-align:left;display:flex;align-items:center;gap:20px;min-height:56px;flex-wrap:wrap;padding:10px 20px;margin:0 -20px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--soft)}
+header.sitebar h1{font-size:20px;letter-spacing:.04em;white-space:nowrap}
+header.sitebar h1 .heb{display:inline;margin:0 0 0 8px;font-size:1em}
+header.sitebar nav{display:flex;gap:4px;margin:0 0 0 auto;flex-wrap:nowrap}
+header.sitebar nav button{border:0;background:transparent;min-height:44px;padding:10px 14px;font-size:14px;letter-spacing:.08em;border-radius:10px;color:var(--muted)}
+header.sitebar nav button.on{background:transparent;color:var(--ink);box-shadow:inset 0 -3px 0 var(--red);border-radius:10px 10px 0 0}
+header.sitebar .headbar{display:contents}
+header.sitebar .location{order:10;flex-basis:100%;text-align:right}
+header.sitebar #locStatus{order:11;flex-basis:100%;text-align:right}
+header.sitebar .location{font-size:13px;white-space:nowrap}
+header.sitebar .headbar button{padding:8px 12px;font-size:13px;white-space:nowrap}
+#locStatus{margin:0;font-size:13px;min-height:0}
+#locStatus:empty{display:none}
+.burger{display:none;width:44px;height:44px;padding:10px;border-radius:12px;background:transparent}
+.burger svg{width:22px;height:22px;display:block;margin:auto;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
+.icon{width:18px;height:18px;vertical-align:-3px;margin-right:6px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+footer .footer-headline{text-align:center;padding:48px 20px 8px}
+footer .footer-headline h2{font-family:"Redaction 10",Georgia,serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase;font-size:clamp(24px,3.4vw,36px)}
+footer .footer-headline .standfirst{margin:16px auto 0}
+@media (max-width:900px){
+  .wrap{width:calc(100vw - 32px)}
+  header.sitebar{flex-wrap:wrap;width:auto;min-height:64px;padding:10px 16px;margin:0 -16px 24px;gap:8px}
+  header.sitebar h1{font-size:17px;flex:1 1 auto;min-width:0}
+  .burger{display:block;order:2;margin-left:auto}
+  header.sitebar nav{order:3}
+  header.sitebar .headbar{order:4}
+  header.sitebar .headbar{display:none}
+  header.sitebar nav{display:none;width:100%;margin:0;flex-direction:column;align-items:stretch;gap:4px;padding:8px 0 4px}
+  header.sitebar.open nav{display:flex}
+  header.sitebar.open .headbar{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%}
+  header.sitebar nav button{text-align:left;padding:12px 16px;font-size:16px}
+  header.sitebar nav button.on{box-shadow:inset 3px 0 0 var(--red);border-radius:10px;background:var(--card-2)}
+  header.sitebar .location{white-space:normal;padding:8px 16px;text-align:left;flex-basis:auto}
+  header.sitebar .headbar button{text-align:left;padding:12px 16px}
+  .card{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <p class="eyebrow">Sefer Yetzirah reckoning · sunset to sunset</p>
+<header class="sitebar" id="sitebar">
   <h1>Kabbalistic Time <span class="heb" lang="he">זְמַן קַבָּלִי</span></h1>
-  <p class="standfirst">The day does not begin at midnight, and the hour is not sixty minutes.
-  Night and day are each divided into twelve <i>sha'ot</i> שָׁעוֹת, and every sha'ah into
-  1,080 <i>chalakim</i> חֲלָקִים — so the hour itself stretches and shrinks with the season.</p>
+  <nav id="siteNav" aria-label="Sections">
+  <button data-p="now" class="on" aria-pressed="true">NOW</button>
+  <button data-p="time" aria-pressed="false">TIME</button>
+  <button data-p="cal" aria-pressed="false">CALENDAR</button>
+</nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="headbar">
-    <button id="modeToggle" aria-label="Toggle day and night mode">Day / Night mode</button>
+    <button id="modeToggle" aria-label="Toggle day and night mode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>Day / Night mode</button>
     <span class="location" id="locLabel">Reckoned for <b>Mississauga, Ontario</b> · 43.59° N, 79.64° W · Toronto time</span>
     <button id="locBtn">Use my location</button>
     <button id="locReset" hidden>Back to Mississauga</button>
@@ -289,11 +343,6 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
   <p id="locStatus" role="status"></p>
 </header>
 
-<nav aria-label="Sections">
-  <button data-p="now" class="on" aria-pressed="true">NOW</button>
-  <button data-p="time" aria-pressed="false">TIME</button>
-  <button data-p="cal" aria-pressed="false">CALENDAR</button>
-</nav>
 
 <!-- ================= NOW ================= -->
 <section id="now" class="page on">
@@ -646,6 +695,13 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
 </section>
 
 <footer>
+<div class="footer-headline">
+  <p class="eyebrow">Sefer Yetzirah reckoning · sunset to sunset</p>
+  <h2>Kabbalistic Time <span class="heb" lang="he">זְמַן קַבָּלִי</span></h2>
+  <p class="standfirst">The day does not begin at midnight, and the hour is not sixty minutes.
+  Night and day are each divided into twelve <i>sha'ot</i> שָׁעוֹת, and every sha'ah into
+  1,080 <i>chalakim</i> חֲלָקִים — so the hour itself stretches and shrinks with the season.</p>
+</div>
   <p>Sunrise and sunset are reckoned astronomically for the location named at the head of the
   page — Mississauga unless you give your own — and the Hebrew date follows the sunset rule.
   Weekday doubles, sign letters, organs and face gates are carried as established on this site.
@@ -1338,7 +1394,7 @@ $('stripNow').onclick=$('timeNow').onclick=()=>{viewHalf=state().night?'night':'
 function setTheme(t){
   document.documentElement.dataset.theme=t;
   try{localStorage.setItem('kt-theme',t)}catch(e){}
-  $('modeToggle').textContent=t==='night'?'Night mode · switch to Day':'Day mode · switch to Night';
+  $('modeToggle').innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>'+(t==='night'?'Night mode · switch to Day':'Day mode · switch to Night');
 }
 (function(){
   const q=new URLSearchParams(location.search).get('theme');
@@ -1376,5 +1432,6 @@ render();tick();
 setInterval(tick,50);
 setInterval(render,30000);
 </script>
+<script>document.getElementById('burger').onclick=function(){var h=document.getElementById('sitebar');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)};document.querySelectorAll('#siteNav button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('sitebar').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')})});</script>
 </body>
 </html>
