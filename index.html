@@ -545,13 +545,14 @@ footer{text-align:center;color:var(--muted);font-size:15.5px;padding:10px 20px 0
       <span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span>, the sun calendar — each cell
       carries the Persian numeral and the English numeral at the same size, with the Gregorian
       date beneath.</p>
-      <p id="moonProse" hidden><b>The moon square.</b> In Hebrew view each cell also carries a
-      small dark square holding the moon letter: the simple whose sign the moon is passing
-      through that Hebrew day, reckoned at the sunset that begins it. The weekday double is
-      circled round in red; the moon simple stands square — the shape itself teaches. On a day
-      the moon crosses into the next sign, both letters stand in the square. Read across the
-      month and the squares spell the moon's road through the twelve simples, about two and a
-      third days in each.</p>
+      <p id="moonProse"><b>The moon square.</b> In every calendar — Gregorian, Hebrew and
+      Iranian — each cell also carries a small dark square holding the moon letter: the simple
+      whose sign the moon is passing through that day. The Hebrew day is reckoned from the
+      sunset that begins it; the Gregorian and Iranian civil days from midnight. The weekday
+      double is circled round in red; the moon simple stands square — the shape itself teaches.
+      On a day the moon crosses into the next sign, both letters stand in the square. Read
+      across the month and the squares spell the moon's road through the twelve simples, about
+      two and a third days in each.</p>
       <p id="iranianProse" hidden><b>How the Iranian year is reckoned.</b>
       <span lang="he">שֶׁמֶשׁ</span> <span lang="fa">شمسی</span> is a pure sun calendar. The year
       begins at Nowruz <span lang="fa">نوروز</span>, 1 Farvardin, at the March equinox by the
@@ -770,8 +771,9 @@ function moonLongitude(date){
     -0.114*Math.sin(2*F*r);
   return{longitude:norm360(lon),signIndex:Math.floor(norm360(lon)/30)};
 }
-/* Moon simple for a Hebrew day: snapshot at the sunset beginning it;
-   if the moon crosses into the next sign before the next sunset, both
+/* Moon simple for a calendar day: snapshot at the boundary beginning it
+   (sunset for Hebrew, civil midnight for Gregorian/Iranian); if the
+   moon crosses into the next sign before the next boundary, both
    letters stand in the square. */
 function moonSquare(begin,end){
   const a=moonLongitude(begin).signIndex,b=moonLongitude(new Date(end.getTime()-60000)).signIndex;
@@ -831,7 +833,7 @@ function renderIranian(st){
     '<div class="rval">'+today+' '+month+' · <span lang="fa">'+faNum(today)+' '+faParts.month+'</span></div>'+
     '<div class="rdetail">'+gfmt(ref)+' — civil day, from midnight</div></div>';
   $('reckoningProse').hidden=true;
-  $('moonProse').hidden=true;
+  $('moonProse').hidden=false;
   $('iranianProse').hidden=false;
   $('calHead').innerHTML=DOUBLES.map(d=>
     `<div class="wdcell"><div class="wdname">${d[3]}</div><div class="wdshort">${d[3]==='Shabbat'?'Shabbat':d[3].slice(0,3)}</div><span class="circ" lang="he">${d[2]}</span></div>`).join('');
@@ -841,7 +843,8 @@ function renderIranian(st){
     const dt=new Date(first);dt.setDate(first.getDate()+d-1);
     const wd=DOUBLES[dt.getDay()];
     const engDate=dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    cells+=`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="fa">${faNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="circ" lang="he">${wd[2]}</span>${d===today?'<span class="ctoday">Today</span>':''}</div>`;
+    const moon=moonSquare(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1));
+    cells+=`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="fa">${faNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="marks"><span class="circ" lang="he">${wd[2]}</span>${moon.html}</span>${d===today?'<span class="ctoday">Today · Moon '+moon.label+'</span>':''}</div>`;
   }
   $('calGrid').innerHTML=cells;
   $('calTodayNote').innerHTML='<b>Today, '+today+' '+month+' <span lang="fa">'+faNum(today)+' '+faParts.month+
@@ -902,7 +905,7 @@ function renderCalendar(st){
       '</span> · '+len+' days · <span lang="he">'+hebNum(len)+'</span> יָמִים';
     $('reckoning').hidden=true;
     $('reckoningProse').hidden=true;
-    $('moonProse').hidden=true;
+    $('moonProse').hidden=false;
     $('iranianProse').hidden=true;
   }
   $('calHead').innerHTML=DOUBLES.map(d=>
@@ -913,10 +916,12 @@ function renderCalendar(st){
     const dt=new Date(first);dt.setDate(first.getDate()+d-1);
     const wd=DOUBLES[dt.getDay()];
     const engDate=dt.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-    const moon=calView==='hebrew'?moonSquare(sunsetOf(new Date(dt.getTime()-864e5)),sunsetOf(dt)):null;
+    const moon=calView==='hebrew'
+      ?moonSquare(sunsetOf(new Date(dt.getTime()-864e5)),sunsetOf(dt))
+      :moonSquare(new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1));
     cells+=calView==='hebrew'
       ?`<div class="cell${d===today?' today':''}"><div class="cdate pair"><span lang="he">${hebNum(d)}</span> <span class="ceng">${d}</span></div><span class="cgdate">${engDate}</span><span class="marks"><span class="circ" lang="he">${wd[2]}</span>${moon.html}</span>${d===today?'<span class="ctoday">Today · Moon '+moon.label+'</span>':''}</div>`
-      :`<div class="cell${d===today?' today':''}"><div class="cdate" lang="he">${hebNum(d)}</div><span class="circ" lang="he">${wd[2]}</span>${d===today?'<span class="ctoday">Today</span>':''}</div>`;
+      :`<div class="cell${d===today?' today':''}"><div class="cdate" lang="he">${hebNum(d)}</div><span class="marks"><span class="circ" lang="he">${wd[2]}</span>${moon.html}</span>${d===today?'<span class="ctoday">Today · Moon '+moon.label+'</span>':''}</div>`;
   }
   $('calGrid').innerHTML=cells;
   const began=sunsetOf(new Date(ref.getTime()-864e5)),ends=sunsetOf(ref);
