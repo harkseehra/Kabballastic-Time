@@ -747,9 +747,9 @@ footer .footer-headline .standfirst{margin:16px auto 0}
     <div class="sets" id="simpleSet"></div>
     <hr class="rule">
     <p class="eyebrow">Simple set · second category</p>
-    <h3 style="margin-bottom:6px">The organs and face gates they carry</h3>
-    <p class="lede">The same letters, read by what each one governs in the body: the doubles
-    are the face gates, the simples their organs, the mothers the great divisions — head,
+    <h3 style="margin-bottom:6px">The faculties, organs and face gates they carry</h3>
+    <p class="lede">The same letters, read by what each one governs: the doubles
+    are the face gates, the simples their faculties and organs, the mothers the great divisions — head,
     chest, gut.</p>
     <div style="overflow-x:auto">
     <table id="simpleOrgans"></table>
@@ -758,12 +758,12 @@ footer .footer-headline .standfirst{margin:16px auto 0}
 
   <div class="card">
     <p class="eyebrow">Extended set</p>
-    <h2>Organs and face gates, unfolded</h2>
+    <h2>Faculties, organs and face gates, unfolded</h2>
     <p class="lede">The spelling opened out: each letter of today's double is itself spelled,
     and those letters spelled again, until no new letter appears. A letter already established
     higher in the branch is not repeated — the set is pruned as it grows, so every card below
-    is a letter reached once, in the order it was reached, with the organ or face gate it
-    governs.</p>
+    is a letter reached once, in the order it was reached, with the faculty and organ,
+    face gate or body division it governs.</p>
     <div class="sets" id="extSet"></div>
   </div>
 </section>
@@ -778,18 +778,18 @@ footer .footer-headline .standfirst{margin:16px auto 0}
 </div>
   <p>Sunrise and sunset are reckoned astronomically for the location named at the head of the
   page — Mississauga unless you give your own — and the Hebrew date follows the sunset rule.
-  Weekday doubles, sign letters, organs and face gates are carried as established on this site.
+  Weekday doubles and their face gates follow the standard reckoning; the twelve simples — sign, faculty and organ — follow the Gra version.
   Day and night modes keep one surface: ivory and Charcoal Ink by day, charcoal and ivory by
   night, red throughout.</p>
 </footer>
 </div>
 
 <script>
-/* ===== Established data, carried whole from the previous page ===== */
+/* ===== Established data: doubles standard, twelve simples Gra (sign unchanged; faculty and organ Gra) ===== */
 let LAT=43.59, LON=-79.64, LOCNAME='Mississauga, Ontario', TZ='America/Toronto';
 const DOUBLES=[['Beth','בֵּית','ב','Sunday','Saturn','right eye','Fertility'],['Gimel','גִּימֶל','ג','Monday','Jupiter','left eye','Peace'],['Daleth','דָּלֶת','ד','Tuesday','Mars','right ear','Wisdom'],['Kaph','כַּף','כ','Wednesday','Sun','left ear','Wealth'],['Pe','פֵּא','פ','Thursday','Venus','right nostril','Grace'],['Resh','רֵישׁ','ר','Friday','Mercury','left nostril','Fertility'],['Tau','תָּו','ת','Shabbat','Moon','mouth','Dominion']];
-const COMMONS=[['He','הֵא','ה','Aries','right hand'],['Vau','וָו','ו','Taurus','left hand'],['Zayin','זַיִן','ז','Gemini','right leg'],['Cheth','חֵית','ח','Cancer','left leg'],['Teth','טֵית','ט','Leo','right kidney'],['Yod','יוּד','י','Virgo','left kidney'],['Lamed','לָמֶד','ל','Libra','liver'],['Nun','נוּן','נ','Scorpio','spleen'],['Samekh','סָמֶךְ','ס','Sagittarius','bile'],['Ayin','עַיִן','ע','Capricorn','first stomach'],['Tzaddi','צַדִּי','צ','Aquarius','stomach'],['Qoph','קוֹף','ק','Pisces','gizzard']];
-const SPELL={א:['Alef','אָלֶף','chest'],ב:['Beth','בֵּית','right eye'],ג:['Gimel','גִּימֶל','left eye'],ד:['Daleth','דָּלֶת','right ear'],ה:['He','הֵא','right hand'],ו:['Vau','וָו','left hand'],ז:['Zayin','זַיִן','right leg'],ח:['Cheth','חֵית','left leg'],ט:['Teth','טֵית','right kidney'],י:['Yod','יוּד','left kidney'],כ:['Kaph','כַּף','left ear'],ל:['Lamed','לָמֶד','liver'],מ:['Mem','מֵם','gut'],נ:['Nun','נוּן','spleen'],ס:['Samekh','סָמֶךְ','bile'],ע:['Ayin','עַיִן','first stomach'],פ:['Pe','פֵּא','right nostril'],צ:['Tzaddi','צַדִּי','stomach'],ק:['Qoph','קוֹף','gizzard'],ר:['Resh','רֵישׁ','left nostril'],ש:['Shin','שִׁין','head'],ת:['Tau','תָּו','mouth']};
+const COMMONS=[['He','הֵא','ה','Aries','speech','right foot'],['Vau','וָו','ו','Taurus','thought','right kidney'],['Zayin','זַיִן','ז','Gemini','walking','left foot'],['Cheth','חֵית','ח','Cancer','sight','right hand'],['Teth','טֵית','ט','Leo','hearing','left kidney'],['Yod','יוּד','י','Virgo','action','left hand'],['Lamed','לָמֶד','ל','Libra','union','gall bladder'],['Nun','נוּן','נ','Scorpio','smell','intestines'],['Samekh','סָמֶךְ','ס','Sagittarius','sleep','stomach'],['Ayin','עַיִן','ע','Capricorn','anger','liver'],['Tzaddi','צַדִּי','צ','Aquarius','swallowing','gizzard'],['Qoph','קוֹף','ק','Pisces','laughter','spleen']];
+const SPELL={א:['Alef','אָלֶף','chest'],ב:['Beth','בֵּית','right eye'],ג:['Gimel','גִּימֶל','left eye'],ד:['Daleth','דָּלֶת','right ear'],ה:['He','הֵא','speech · right foot'],ו:['Vau','וָו','thought · right kidney'],ז:['Zayin','זַיִן','walking · left foot'],ח:['Cheth','חֵית','sight · right hand'],ט:['Teth','טֵית','hearing · left kidney'],י:['Yod','יוּד','action · left hand'],כ:['Kaph','כַּף','left ear'],ל:['Lamed','לָמֶד','union · gall bladder'],מ:['Mem','מֵם','gut'],נ:['Nun','נוּן','smell · intestines'],ס:['Samekh','סָמֶךְ','sleep · stomach'],ע:['Ayin','עַיִן','anger · liver'],פ:['Pe','פֵּא','right nostril'],צ:['Tzaddi','צַדִּי','swallowing · gizzard'],ק:['Qoph','קוֹף','laughter · spleen'],ר:['Resh','רֵישׁ','left nostril'],ש:['Shin','שִׁין','head'],ת:['Tau','תָּו','mouth']};
 const SPELLS={א:'אלף',ב:'בית',ג:'גימל',ד:'דלת',ה:'הא',ו:'וו',ז:'זין',ח:'חית',ט:'טית',י:'יוד',כ:'כף',ל:'למד',מ:'מם',נ:'נון',ס:'סמך',ע:'עין',פ:'פא',צ:'צדי',ק:'קוף',ר:'ריש',ש:'שין',ת:'תו'};
 const MOTHERS='אמש', DOUBLESET='בגדכפרת';
 const $=id=>document.getElementById(id);
@@ -800,7 +800,7 @@ const fmtT=d=>d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',timeZone:
 const fmtTS=d=>d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:TZ||undefined});
 function tzParts(d){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ||undefined,hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d).map(x=>[x.type,+x.value]));return p}
 function fmtDur(ms){const m=Math.round(Math.abs(ms)/60000);if(m<60)return m+' min';return Math.floor(m/60)+' h '+(m%60?String(m%60).padStart(2,'0')+' min':'').trim()}
-function letterClass(g){if(MOTHERS.includes(g))return['Mother','body division'];if(DOUBLESET.includes(g))return['Double','face gate'];return['Simple','organ']}
+function letterClass(g){if(MOTHERS.includes(g))return['Mother','body division'];if(DOUBLESET.includes(g))return['Double','face gate'];return['Simple','faculty and organ']}
 function letterSignPlanet(g){const d=DOUBLES.find(x=>x[2]===g);if(d)return d[4]+' · '+d[3];const c=COMMONS.find(x=>x[2]===g);if(c)return c[3];return'—'}
 
 /* ===== Solar reckoning for the named location ===== */
@@ -900,8 +900,8 @@ function horoHTML(st){
   <h2>Today — ${d[0]} <span class="heb" lang="he">${d[1]}</span> in ${c[0]} <span class="heb" lang="he">${c[1]}</span></h2>
   <p class="lede">The weekday's double letter stands in the sign letter where its planet
   stands now: ${d[0]}, the double of ${d[3]}, in ${c[0]}, the simple of ${c[3]} —
-  ${d[4]} at ${degree}° ${c[3]}. Read it as the day's configuration — planet, sign, and
-  the body gates of both letters together.</p>
+  ${d[4]} at ${degree}° ${c[3]}. Read it as the day's configuration — planet, sign, the
+  face gate of the double, and the faculty and organ of the simple together.</p>
   <p class="muted">Position now · Hebrew ${d[3]} began at sunset ${fmtT(hebrewDayStart)}${cusp}</p>
   <div class="facts">
     <div class="fact"><div class="flabel">Day double</div><div class="fval">${d[0]} <span lang="he">${d[1]}</span> · ${d[3]}</div></div>
@@ -909,7 +909,7 @@ function horoHTML(st){
     <div class="fact"><div class="flabel">Sign letter</div><div class="fval">${c[0]} <span lang="he">${c[1]}</span> · ${c[3]}</div></div>
     <div class="fact"><div class="flabel">Exchange</div><div class="fval">${d[6]} / infertility</div></div>
     <div class="fact"><div class="flabel">Face gate of ${d[0]}</div><div class="fval">${d[5]}</div></div>
-    <div class="fact"><div class="flabel">Organ of ${c[0]}</div><div class="fval">${c[4]}</div></div>
+    <div class="fact"><div class="flabel">Faculty and organ of ${c[0]}</div><div class="fval">${c[4]} · ${c[5]}</div></div>
   </div>`;
 }
 
@@ -919,7 +919,7 @@ function renderSets(st){
   const simple=[...norm(SPELLS[root])];
   $('simpleLede').innerHTML='Today is '+d[3]+', whose double is '+d[0]+' <span lang="he">'+d[1]+
     '</span>, spelled <span lang="he">'+SPELLS[root]+'</span>. The simple set is those spelling '+
-    'letters in order — first as letters, then by the organs and face gates they carry.';
+    'letters in order — first as letters, then by the faculties, organs and face gates they carry.';
   $('simpleSet').innerHTML=simple.map((g,i)=>{
     const[cls,gate]=letterClass(g);
     return`<div class="mini"><div class="glyph" lang="he">${g}</div>
@@ -1007,9 +1007,9 @@ function moonSquare(begin,end){
     ||Math.min(bLon.longitude%30,30-(bLon.longitude%30))<1;
   const cuspNote=cusp?' — near the sign boundary, the letter may turn this day':'';
   const out=a===b
-    ?{html:'<span class="moonsq" dir="ltr" lang="he" title="Moon in '+first[3]+' — '+first[0]+cuspNote+'">'+first[2]+'</span>',
+    ?{html:'<span class="moonsq" dir="ltr" lang="he" title="Moon in '+first[3]+' — '+first[0]+' · '+first[4]+' · '+first[5]+cuspNote+'">'+first[2]+'</span>',
       label:first[0]+' '+first[3]}
-    :{html:'<span class="moonsq ingress" dir="ltr" lang="he" title="Moon crosses '+first[3]+' to '+second[3]+' — '+first[0]+' to '+second[0]+cuspNote+'"><bdi>'+first[2]+'</bdi><span aria-hidden="true">→</span><bdi>'+second[2]+'</bdi></span>',
+    :{html:'<span class="moonsq ingress" dir="ltr" lang="he" title="Moon crosses '+first[3]+' to '+second[3]+' — '+first[0]+' · '+first[4]+' · '+first[5]+' to '+second[0]+' · '+second[4]+' · '+second[5]+cuspNote+'"><bdi>'+first[2]+'</bdi><span aria-hidden="true">→</span><bdi>'+second[2]+'</bdi></span>',
       label:first[0]+'→'+second[0]};
   moonCache.set(key,out);
   return out;
@@ -1184,7 +1184,7 @@ function renderIranian(st,info,today){
   const containsToday=info.first<=today.civil&&today.civil<=info.last;
   const todayDay=containsToday?monthInfo('iranian',today.civil).day:0;
   $('monthHead').innerHTML='<span lang="fa">'+faMonth+'</span> '+month+
-    ' <span class="heb" lang="he" title="'+simple[0]+' — '+simple[3]+'">'+simple[2]+'</span>'+
+    ' <span class="heb" lang="he" title="'+simple[0]+' — '+simple[3]+' · '+simple[4]+' · '+simple[5]+'">'+simple[2]+'</span>'+
     ' · <span lang="fa">'+faNum(year)+'</span> '+year;
   $('monthSpan').hidden=false;
   $('monthSpan').innerHTML=gfmt(info.first)+' – '+gfmt(info.last)+
