@@ -321,6 +321,53 @@ footer .footer-headline .standfirst{margin:16px auto 0}
   .card{padding:24px 20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== NOW front view + Learn sub-page (General, Dec 31) =====
+   Front view carries only the live instruments. All NOW information
+   lives in the Learn sub-page beneath NOW; TIME/CALENDAR untouched. */
+[hidden]{display:none!important}
+.now-front{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  grid-template-areas:"clock strip" "clock transit";gap:24px;align-items:start}
+.now-front>.card{margin-bottom:0}
+.now-front .now-card{grid-area:clock;padding:30px 32px 26px}
+.now-front .strip-card{grid-area:strip}
+.now-front #horoCard{grid-area:transit}
+.now-front .strip-card,.now-front #horoCard{padding:24px 28px}
+.now-front .readout{margin-top:20px}
+.now-front .rcell .ren,.now-front .rcell .rheb{font-size:32px;overflow-wrap:anywhere}
+.now-front .strip-tools{margin-bottom:12px}
+.now-front .seg{padding:9px 2px 8px}
+.now-front #horoCard .lede{margin-bottom:12px}
+.now-front .rcell{padding:14px 10px 12px}
+.now-front .strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+.now-front .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.now-front .fact{padding:12px 14px}
+.learn-entry{width:100%;display:flex;align-items:center;gap:28px;text-align:left;
+  margin:24px 0 0;padding:32px;color:var(--ink);background:var(--card);
+  border:1px solid var(--soft);border-radius:20px;box-shadow:inset 4px 0 0 var(--red),0 4px 24px var(--shadow);cursor:pointer}
+.learn-entry:hover{border-color:var(--red)}
+.learn-entry:focus-visible,.learn-back:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.learn-entry-copy{flex:1 1 auto;min-width:0}
+.learn-entry h2{margin:0 0 8px}
+.learn-entry p{margin:0;color:var(--muted);max-width:68ch}
+.learn-entry-arrow{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;
+  border:1.5px solid var(--line);border-radius:50%;color:var(--red);font-size:34px;line-height:1}
+.learn-head{padding:36px 38px}
+.learn-head h2{font-size:clamp(30px,4vw,44px);line-height:1.15;margin-bottom:10px}
+.learn-head .lede{margin-bottom:0}
+.learn-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 24px;background:var(--card);color:var(--ink)}
+.learn-back-bottom{margin:0}
+@media(max-width:900px){
+  .now-front{grid-template-columns:minmax(0,1fr);grid-template-areas:"clock" "strip" "transit";gap:20px}
+  .now-front .now-card{padding:28px 20px 24px}
+  .now-front .strip-card,.now-front #horoCard{padding:24px 20px}
+  .learn-entry{gap:18px;padding:26px 22px}
+  .learn-entry-arrow{width:46px;height:46px;font-size:30px}
+  .learn-head{padding:30px 24px}
+  .now-front .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .now-front .rcell .ren,.now-front .rcell .rheb{font-size:25px;overflow-wrap:anywhere}
+  .now-front .rcell .rlabel{font-size:11px;letter-spacing:.06em}
+}
 </style>
 </head>
 <body>
@@ -346,6 +393,8 @@ footer .footer-headline .standfirst{margin:16px auto 0}
 
 <!-- ================= NOW ================= -->
 <section id="now" class="page on">
+ <div id="nowFront">
+  <div class="now-front">
   <div class="card accent now-card">
     <p class="eyebrow">Now · עַכְשָׁו</p>
     <div class="now-day" id="nowDay"></div>
@@ -376,12 +425,43 @@ footer .footer-headline .standfirst{margin:16px auto 0}
       <span class="tickdot" id="nowDot" aria-hidden="true"></span>
       <div class="tickbar" aria-hidden="true"><div class="tickfill" id="nowFill"></div></div>
     </div>
-    <p class="ticknote" id="nowTickNote"></p>
 
     <div class="now-eng" id="nowEng"></div>
     <div class="now-bounds" id="nowBounds"></div>
   </div>
 
+
+  <div class="card strip-card">
+    <p class="eyebrow">The twelve sha'ot</p>
+    <h2>Sha'ot strip</h2>
+    <div class="strip-tools">
+      <button id="stripDay">Day · <span class="heb" lang="he">יוֹם</span></button>
+      <button id="stripNight">Night · <span class="heb" lang="he">לַיְלָה</span></button>
+      <button id="stripNow">Now</button>
+      <span class="strip-label" id="stripLabel"></span>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+
+  <div class="card" id="horoCard"></div>
+  </div>
+  <button class="learn-entry" id="openLearn" type="button" aria-controls="learnPage" aria-expanded="false">
+    <span class="learn-entry-copy">
+      <span class="eyebrow">Begin here</span>
+      <h2>Learn how to read Kabbalistic Time</h2>
+      <p>Sunset, sha'ot, chalakim and the live readout — step by step.</p>
+    </span>
+    <span class="learn-entry-arrow" aria-hidden="true">›</span>
+  </button>
+ </div>
+
+ <div id="learnPage" hidden aria-labelledby="learnTitle">
+  <button class="learn-back" id="closeLearn" type="button">‹ Back to NOW</button>
+  <div class="card accent learn-head">
+    <p class="eyebrow">NOW · Learn</p>
+    <h2 id="learnTitle" tabindex="-1">Learn how to read Kabbalistic Time</h2>
+    <p class="lede">Sunset, sha'ot, chalakim and the live readout — step by step.</p>
+  </div>
   <div class="card">
     <p class="eyebrow">How to read this</p>
     <h2>What Kabbalistic time is</h2>
@@ -418,17 +498,9 @@ footer .footer-headline .standfirst{margin:16px auto 0}
     clock time at which it begins. The red block is the sha'ah you are in now. Use the toggle
     to preview the other half of the day — previewing changes nothing in the reckoning; press
     <b>Now</b> to return to the half you are living in.</p>
-    <div class="strip-tools">
-      <button id="stripDay">Day · <span class="heb" lang="he">יוֹם</span></button>
-      <button id="stripNight">Night · <span class="heb" lang="he">לַיְלָה</span></button>
-      <button id="stripNow">Now</button>
-      <span class="strip-label" id="stripLabel"></span>
-    </div>
-    <div class="strip" id="strip"></div>
     <p class="muted" style="margin-top:16px" id="stripNote"></p>
+    <p class="ticknote" id="nowTickNote"></p>
   </div>
-
-  <div class="card" id="horoCard"></div>
 
   <div class="card">
     <p class="eyebrow">Lesson</p>
@@ -445,6 +517,8 @@ footer .footer-headline .standfirst{margin:16px auto 0}
       reckoning, and tonight it is longer or shorter than it was at noon.</li>
     </ol>
   </div>
+  <button class="learn-back learn-back-bottom" id="closeLearnBottom" type="button">‹ Back to NOW</button>
+ </div>
 </section>
 
 <!-- ================= TIME ================= -->
@@ -730,16 +804,21 @@ function letterClass(g){if(MOTHERS.includes(g))return['Mother','body division'];
 function letterSignPlanet(g){const d=DOUBLES.find(x=>x[2]===g);if(d)return d[4]+' · '+d[3];const c=COMMONS.find(x=>x[2]===g);if(c)return c[3];return'—'}
 
 /* ===== Solar reckoning for the named location ===== */
-function solar(date,zenith){const start=Date.UTC(date.getFullYear(),0,0),doy=Math.round((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-start)/864e5),leap=date.getFullYear()%4===0,g=2*Math.PI/(leap?366:365)*(doy-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),cosHa=Math.cos(zenith*Math.PI/180)/(Math.cos(LAT*Math.PI/180)*Math.cos(decl))-Math.tan(LAT*Math.PI/180)*Math.tan(decl),ha=Math.acos(Math.max(-1,Math.min(1,cosHa)))*180/Math.PI;return{sunrise:720-4*(LON+ha)-eq,sunset:720-4*(LON-ha)-eq}}
-function atMin(base,mins){const d=new Date(base);d.setUTCHours(0,0,0,0);return new Date(d.getTime()+mins*60000)}
+function civilParts(date){if(TZ){const p=tzParts(date);return{year:p.year,month:p.month,day:p.day}}return{year:date.getFullYear(),month:date.getMonth()+1,day:date.getDate()}}
+function solar(date,zenith){const c=civilParts(date),start=Date.UTC(c.year,0,0),doy=Math.round((Date.UTC(c.year,c.month-1,c.day)-start)/864e5),leap=c.year%4===0,g=2*Math.PI/(leap?366:365)*(doy-1),eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),decl=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),cosHa=Math.cos(zenith*Math.PI/180)/(Math.cos(LAT*Math.PI/180)*Math.cos(decl))-Math.tan(LAT*Math.PI/180)*Math.tan(decl),ha=Math.acos(Math.max(-1,Math.min(1,cosHa)))*180/Math.PI;return{sunrise:720-4*(LON+ha)-eq,sunset:720-4*(LON-ha)-eq}}
+/* Solar minutes are UTC minutes on the reckoned location's civil
+   date. Anchoring to that civil date (not the browser's UTC date)
+   keeps sunset correct after UTC midnight has passed in Toronto. */
+function atMin(base,mins){const c=civilParts(base);return new Date(Date.UTC(c.year,c.month-1,c.day)+mins*60000)}
 const sunriseOf=d=>atMin(d,solar(d,90.833).sunrise);
 const sunsetOf=d=>atMin(d,solar(d,90.833).sunset);
 function state(now=new Date()){
   const sr=sunriseOf(now),ss=sunsetOf(now);
   let night,from,to,weekday;
-  if(now>=ss){night=true;from=ss;to=sunriseOf(new Date(now.getTime()+864e5));weekday=(now.getDay()+1)%7}
-  else if(now<sr){night=true;from=sunsetOf(new Date(now.getTime()-864e5));to=sr;weekday=now.getDay()}
-  else{night=false;from=sr;to=ss;weekday=now.getDay()}
+  const c=civilParts(now),civilWeekday=new Date(Date.UTC(c.year,c.month-1,c.day)).getUTCDay();
+  if(now>=ss){night=true;from=ss;to=sunriseOf(new Date(now.getTime()+864e5));weekday=(civilWeekday+1)%7}
+  else if(now<sr){night=true;from=sunsetOf(new Date(now.getTime()-864e5));to=sr;weekday=civilWeekday}
+  else{night=false;from=sr;to=ss;weekday=civilWeekday}
   const len=to-from,sha=len/12,el=now-from;
   const dayMs=ss-sr;
   const nightMs=night?len:(sunriseOf(new Date(now.getTime()+864e5))-ss);
@@ -757,8 +836,6 @@ function halfBounds(st,half){
   const to=half==='day'?sunsetOf(from):sunriseOf(new Date(from.getTime()+864e5));
   return[from,to];
 }
-/* Day planet's sign, as reckoned on this page (Friday: Resh, Mercury in Sagittarius — Samekh) */
-function daySign(st){const lon={Mercury:268.9,Venus:226,Mars:158,Jupiter:146,Saturn:8,Sun:274,Moon:106}[DOUBLES[st.weekday][4]];return COMMONS[Math.floor(lon/30)%12]}
 
 /* ===== Sha'ot strip, with day/night preview ===== */
 let viewHalf=null;
@@ -782,17 +859,53 @@ function renderStrip(el,labelEl,noteEl,st){
   }
 }
 
+/* ===== Astro engine: same reckoning as Kabbalistic Meditations =====
+   The Hebrew weekday/double is chosen by the sunset-to-sunset state;
+   the planet's position is calculated at the present moment, never
+   frozen at sunset or civil midnight. Mercury, Venus, Mars, Jupiter
+   and Saturn use the Meditations JPL-style Kepler orbital elements
+   (J2000 frame) and geocentric longitude. The Sun is Earth's
+   heliocentric longitude + 180°. Those J2000 longitudes are carried
+   to the tropical equinox of date with general precession in
+   longitude, psi = (5038.47875T - 1.07259T^2 - 0.001147T^3) arcsec,
+   T in Julian centuries from J2000. The Moon uses the Meeus series
+   below, whose mean longitude is already referred to the equinox of
+   date, so no precession is added to the Moon. */
+const ORBIT={Mercury:{a:[0.38709927,0.00000037],e:[0.20563593,0.00001906],i:[-7.00497902,-0.00594749],L:[252.25032350,149472.67411175],lp:[77.45779628,0.16047689],om:[48.33076593,-0.12534081]},Venus:{a:[0.72333566,0.00000390],e:[0.00677672,-0.00004107],i:[3.39467605,-0.00078890],L:[181.97909950,58517.81538729],lp:[131.60246718,0.00268329],om:[76.67984255,-0.27769418]},Earth:{a:[1.00000261,0.00000562],e:[0.01671123,-0.00004392],i:[-0.00001531,-0.01294668],L:[100.46457166,35999.37244981],lp:[102.93768193,0.32327364],om:[0,0]},Mars:{a:[1.52371034,0.00001847],e:[0.09339410,0.00007882],i:[1.84969142,-0.00813131],L:[-4.55343205,19140.30268499],lp:[-23.94362959,0.44441088],om:[49.55953891,-0.29257343]},Jupiter:{a:[5.20288700,-0.00011607],e:[0.04838624,-0.00013253],i:[1.30439695,-0.00183714],L:[34.39644051,3034.74612775],lp:[14.72847983,0.21252668],om:[100.47390909,0.20469106]},Saturn:{a:[9.53667594,-0.00125060],e:[0.05386179,-0.00050991],i:[2.48599187,0.00193609],L:[49.95424423,1222.49362201],lp:[92.59887831,-0.41897216],om:[113.66242448,-0.28867794]}};
+function helio(el,T){const RAD=Math.PI/180,DEG=180/Math.PI;const a=el.a[0]+el.a[1]*T,e=el.e[0]+el.e[1]*T,i=(el.i[0]+el.i[1]*T)*RAD,L=norm360(el.L[0]+el.L[1]*T),lp=norm360(el.lp[0]+el.lp[1]*T),om=norm360(el.om[0]+el.om[1]*T),w=(lp-om)*RAD,M=norm360(L-lp),Mr=M*RAD;let E=M+DEG*e*Math.sin(Mr)*(1+e*Math.cos(Mr));for(let k=0;k<10;k++){const Er=E*RAD;E=E-(E-DEG*e*Math.sin(Er)-M)/(1-e*Math.cos(Er));}const Er=E*RAD,xv=a*(Math.cos(Er)-e),yv=a*Math.sqrt(1-e*e)*Math.sin(Er),cw=Math.cos(w),sw=Math.sin(w),co=Math.cos(om*RAD),so=Math.sin(om*RAD),ci=Math.cos(i),si=Math.sin(i);return{x:(cw*co-sw*so*ci)*xv+(-sw*co-cw*so*ci)*yv,y:(cw*so+sw*co*ci)*xv+(-sw*so+cw*co*ci)*yv,lon:norm360(Math.atan2((cw*so+sw*co*ci)*xv+(-sw*so+cw*co*ci)*yv,(cw*co-sw*so*ci)*xv+(-sw*co-cw*so*ci)*yv)*DEG)};}
+function planetLongitude(planet,date){
+  if(planet==='Moon')return moonLongitude(date).longitude;
+  const jd=date.getTime()/86400000+2440587.5,T=(jd-2451545.0)/36525;
+  const earth=helio(ORBIT.Earth,T);
+  const lonJ2000=planet==='Sun'
+    ?norm360(earth.lon+180)
+    :(()=>{const h=helio(ORBIT[planet],T);return norm360(Math.atan2(h.y-earth.y,h.x-earth.x)*180/Math.PI)})();
+  const precession=(5038.47875*T-1.07259*T*T-0.001147*T*T*T)/3600;
+  return norm360(lonJ2000+precession);
+}
+function dayPosition(st){
+  const planet=DOUBLES[st.weekday][4];
+  const longitude=planetLongitude(planet,st.now);
+  const signIndex=Math.floor(longitude/30)%12;
+  return{planet,longitude,signIndex,degree:longitude-signIndex*30,common:COMMONS[signIndex]};
+}
+
 /* ===== Horoscope of the day ===== */
 function horoHTML(st){
-  const d=DOUBLES[st.weekday],c=daySign(st);
+  const d=DOUBLES[st.weekday],pos=dayPosition(st),c=pos.common;
+  const degree=pos.degree.toFixed(1);
+  const hebrewDayStart=st.night?st.from:sunsetOf(addDays(st.now,-1));
+  const cusp=pos.degree<1||pos.degree>29?' · near the sign boundary':'';
   return`<p class="eyebrow">Horoscope of the day</p>
   <h2>Today — ${d[0]} <span class="heb" lang="he">${d[1]}</span> in ${c[0]} <span class="heb" lang="he">${c[1]}</span></h2>
-  <p class="lede">The weekday's double letter stands in the sign letter where its planet is
-  reckoned today: ${d[0]}, the double of ${d[3]}, in ${c[0]}, the simple of ${c[3]}. Read it as
-  the day's configuration — planet, sign, and the body gates of both letters together.</p>
+  <p class="lede">The weekday's double letter stands in the sign letter where its planet
+  stands now: ${d[0]}, the double of ${d[3]}, in ${c[0]}, the simple of ${c[3]} —
+  ${d[4]} at ${degree}° ${c[3]}. Read it as the day's configuration — planet, sign, and
+  the body gates of both letters together.</p>
+  <p class="muted">Position now · Hebrew ${d[3]} began at sunset ${fmtT(hebrewDayStart)}${cusp}</p>
   <div class="facts">
     <div class="fact"><div class="flabel">Day double</div><div class="fval">${d[0]} <span lang="he">${d[1]}</span> · ${d[3]}</div></div>
-    <div class="fact"><div class="flabel">Planet in sign</div><div class="fval">${d[4]} in ${c[3]}</div></div>
+    <div class="fact"><div class="flabel">Planet in sign</div><div class="fval">${d[4]} ${degree}° ${c[3]}</div></div>
     <div class="fact"><div class="flabel">Sign letter</div><div class="fval">${c[0]} <span lang="he">${c[1]}</span> · ${c[3]}</div></div>
     <div class="fact"><div class="flabel">Exchange</div><div class="fval">${d[6]} / infertility</div></div>
     <div class="fact"><div class="flabel">Face gate of ${d[0]}</div><div class="fval">${d[5]}</div></div>
@@ -1332,6 +1445,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>{
     x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  if(b.dataset.p==='now'&&typeof showLearn==='function')showLearn(false,false);
   window.scrollTo({top:0});
 });
 function setCalView(v){
@@ -1426,6 +1540,22 @@ $('locReset').onclick=()=>{
   showLocation();$('locReset').hidden=true;viewHalf=null;render();tick();
   $('locStatus').textContent='Reckoning returned to Mississauga, Ontario.';
 };
+
+/* ===== Learn sub-page under NOW: NOW stays active in the top nav ===== */
+function showLearn(open,focus=true){
+  $('nowFront').hidden=open;
+  $('learnPage').hidden=!open;
+  $('openLearn').setAttribute('aria-expanded',open);
+  window.scrollTo({top:0,behavior:'instant'});
+  if(focus&&!open)$('openLearn').focus({preventScroll:true});
+  requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));
+}
+$('openLearn').onclick=()=>{history.pushState(null,'','#learn');showLearn(true)};
+function closeLearn(){history.pushState(null,'',location.pathname+location.search);showLearn(false)}
+$('closeLearn').onclick=closeLearn;
+$('closeLearnBottom').onclick=closeLearn;
+window.addEventListener('hashchange',()=>showLearn(location.hash==='#learn',false));
+if(location.hash==='#learn')showLearn(true,false);
 
 showLocation();
 render();tick();
